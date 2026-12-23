@@ -1,0 +1,23 @@
+{"at":"2026-12-23T16:52:41.670Z","level":"info","scope":"direct","msg":"clip 600 frames / 20 s -> story 0–20 s, song from 28.216 s, drop at 20 s"}
+{"at":"2026-12-23T16:52:41.673Z","level":"info","scope":"render","msg":"fit-blur proxy media/direct/kindness-final-edit.mp4"}
+{"at":"2026-12-23T16:52:53.877Z","level":"info","scope":"render","msg":"proxy assets/outro/sources/vs-manga_i-have-no-enemies.mp4"}
+{"at":"2026-12-23T16:53:10.481Z","level":"info","scope":"render","msg":"proxy assets/outro/sources/vs-manga_heart-to-heart.mp4"}
+{"at":"2026-12-23T16:53:17.553Z","level":"info","scope":"render","msg":"bundling Remotion project"}
+{"at":"2026-12-23T16:53:35.818Z","level":"info","scope":"render","msg":"render kindness-final-edit: 0%"}
+{"at":"2026-12-23T16:53:50.311Z","level":"info","scope":"render","msg":"render kindness-final-edit: 10%"}
+{"at":"2026-12-23T16:54:03.534Z","level":"info","scope":"render","msg":"render kindness-final-edit: 20%"}
+{"at":"2026-12-23T16:54:17.892Z","level":"info","scope":"render","msg":"render kindness-final-edit: 30%"}
+{"at":"2026-12-23T16:54:31.165Z","level":"info","scope":"render","msg":"render kindness-final-edit: 40%"}
+{"at":"2026-12-23T16:54:45.091Z","level":"info","scope":"render","msg":"render kindness-final-edit: 50%"}
+{"at":"2026-12-23T16:54:58.699Z","level":"info","scope":"render","msg":"render kindness-final-edit: 60%"}
+{"at":"2026-12-23T16:55:14.883Z","level":"info","scope":"render","msg":"render kindness-final-edit: 70%"}
+{"at":"2026-12-23T16:55:31.800Z","level":"info","scope":"render","msg":"render kindness-final-edit: 80%"}
+{"at":"2026-12-23T16:55:47.145Z","level":"info","scope":"render","msg":"render kindness-final-edit: 90%"}
+{"at":"2026-12-23T16:55:55.086Z","level":"info","scope":"render","msg":"render kindness-final-edit: 100%"}
+{"at":"2026-12-23T16:55:56.643Z","level":"info","scope":"render","msg":"loudness: measured -12.9 LUFS on 20.00–30.29 s, static gain -1.10 dB"}
+{"at":"2026-12-23T16:56:06.584Z","level":"info","scope":"render","msg":"fit-blur proxy media/direct/kindness-final-edit.mp4"}
+{"at":"2026-12-23T16:56:06.586Z","level":"info","scope":"render","msg":"proxy assets/outro/sources/vs-manga_i-have-no-enemies.mp4"}
+{"at":"2026-12-23T16:56:06.586Z","level":"info","scope":"render","msg":"proxy assets/outro/sources/vs-manga_heart-to-heart.mp4"}
+{"at":"2026-12-23T16:56:52.614Z","level":"info","scope":"render","msg":"proxy assets/outro/sources/vs-manga_i-have-no-enemies.mp4"}
+{"at":"2026-12-23T16:56:52.615Z","level":"info","scope":"render","msg":"proxy assets/outro/sources/vs-manga_heart-to-heart.mp4"}
+{"at":"2026-12-23T16:56:53.275Z","level":"info","scope":"render","msg":"bundling Remotion project"}

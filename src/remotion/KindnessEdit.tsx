@@ -241,7 +241,9 @@ const Flash: React.FC<{plan: EditPlan}> = ({plan}) => {
   if (plan.transition.type !== 'flash') return null;
   const at = Math.round(plan.transition.at * fps);
   const d = Math.max(2, Math.round(plan.transition.durationSec * fps));
-  const opacity = interpolate(frame, [at - 2, at, at + d], [0, 0.92, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const lead = plan.transition.leadFrames ?? 2;
+  if (lead <= 0 && frame < at) return null;
+  const opacity = lead > 0 ? interpolate(frame, [at - lead, at, at + d], [0, 0.92, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : interpolate(frame, [at, at + d], [0.92, 0], {extrapolateRight: 'clamp'});
   if (opacity <= 0) return null;
   return <AbsoluteFill style={{backgroundColor: '#fff6dc', opacity}} />;
 };

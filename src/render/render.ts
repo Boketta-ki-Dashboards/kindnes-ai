@@ -205,6 +205,7 @@ export async function renderPlan(plan: EditPlan, cfg: PipelineConfig, outFile: s
       inputProps,
       browserExecutable,
       crf: cfg.video.crf,
+      jpegQuality: cfg.video.jpegQuality,
       pixelFormat: 'yuv420p',
       audioCodec: 'aac',
       audioBitrate: cfg.video.audioBitrate as `${number}k`,

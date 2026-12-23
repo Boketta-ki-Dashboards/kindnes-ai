@@ -94,7 +94,7 @@ export interface EditPlan {
     /** Speech on the output timeline (drives the music ducking). */
     speech?: [number, number][];
   };
-  transition: {type: 'hard-cut' | 'flash' | 'dissolve' | 'zoom-punch'; at: number; durationSec: number};
+  transition: {type: 'hard-cut' | 'flash' | 'dissolve' | 'zoom-punch'; at: number; durationSec: number; /** Frames the flash starts before the drop (default 2; 0 = last story frames stay untouched). */ leadFrames?: number};
   outro: {
     variantId: string;
     variantName: string;

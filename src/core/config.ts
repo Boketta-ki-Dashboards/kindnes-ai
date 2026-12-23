@@ -12,6 +12,8 @@ export const PipelineConfigSchema = z.object({
     fps: z.number().int().min(12).max(60).default(30),
     crf: z.number().int().min(10).max(35).default(18),
     audioBitrate: z.string().default('192k'),
+    /** JPEG quality of the captured browser frames (Remotion default: 80). */
+    jpegQuality: z.number().int().min(50).max(100).default(80),
     x264Preset: z.enum(['ultrafast', 'superfast', 'veryfast', 'faster', 'fast', 'medium', 'slow', 'slower']).default('medium'),
   }),
   story: z.object({

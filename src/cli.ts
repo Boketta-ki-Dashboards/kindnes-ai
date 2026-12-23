@@ -63,6 +63,9 @@ const HELP = `Kindness AI – commands (npm run kai -- <command>)
   select|favorite|unfavorite|reject|archive|restore <id>
   set <id> --highlight SEC --hook "text" --variant B --in SEC --out SEC --transition flash --story-audio 0.3
   produce <id> [--variant X] [--force] [--allow-duplicate]   plan + render + QC -> REVIEW
+  produce:direct <file> [--name N] [--story-gain-db -4] [--no-speech]
+                                 Finished edit from ONE supplied clip, never cut or altered: whole clip + V4 outro
+                                 (no candidate, no scoring, no change of the approved outro)
   approve <id> | export <id> | retry <id>
   qc <video.mp4> <plan.json>     Run the quality check on a rendered file
 
@@ -347,6 +350,19 @@ async function main(): Promise<void> {
       });
       console.log(`\n${c.id}: ${c.state}  ->  ${rel(r.output)}  (${r.plan.durationSec} s)`);
       for (const q of r.qc.checks) console.log(`  ${q.pass ? 'PASS' : q.severity === 'warning' ? 'WARN' : 'FAIL'}  ${q.name}: ${JSON.stringify(q.value)}`);
+      return;
+    }
+    case 'produce:direct': {
+      const {produceDirect} = await import('./jobs/direct-edit.js');
+      const r = await produceDirect({
+        file: pos[0],
+        name: typeof flags.name === 'string' ? flags.name : 'kindness-final-edit',
+        storyGainDb: flags['story-gain-db'] !== undefined ? Number(flags['story-gain-db']) : undefined,
+        noSpeech: !!flags['no-speech'],
+      });
+      for (const c of r.qc.checks) console.log(`${c.pass ? 'PASS' : c.severity === 'warning' ? 'WARN' : 'FAIL'}  ${c.name}: ${JSON.stringify(c.value).slice(0, 180)}`);
+      console.log(`\n${r.qc.pass ? 'PASSED' : 'FAILED'}: ${rel(r.output)}`);
+      if (!r.qc.pass) process.exitCode = 1;
       return;
     }
     case 'approve': {
